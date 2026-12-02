@@ -1,0 +1,31 @@
+{
+  "remote": "origin",
+  "mainBranch": "main",
+  "releaseBranch": "release",
+  "robot": {
+    "test": "npm test",
+    "install": "npm ci",
+    "skip": ["**/*.md", "docs/**"],
+    "retries": 1,
+    "pollSec": 60,
+    "timeoutMin": 60
+  },
+  "serve": {
+    "start": "node server.js",
+    "env": { "PORT": "3000", "NODE_ENV": "production" },
+    "healthUrl": "http://127.0.0.1:3000/health",
+    "healthTimeoutSec": 60,
+    "stableSec": 30,
+    "busyUrl": "http://127.0.0.1:3000/busy",
+    "pollSec": 300,
+    "auto": true,
+    "install": "npm ci",
+    "check": "",
+    "crash": { "max": 3, "spanMin": 10, "delaySec": 5 }
+  },
+  "notify": {
+    "telegram": { "token": "env:TRUNKGUARD_TG_TOKEN", "chatId": "env:TRUNKGUARD_TG_CHAT" },
+    "webhook": "env:TRUNKGUARD_WEBHOOK",
+    "onGreen": false
+  }
+}

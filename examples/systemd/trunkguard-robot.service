@@ -1,0 +1,14 @@
+# The acceptance robot: runs tests in its own checkout, moves "release" only on green.
+[Unit]
+Description=trunkguard robot (tests main, fast-forwards release)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/srv/myapp-accept
+ExecStart=/usr/bin/npx --yes trunkguard robot
+Restart=always
+RestartSec=10
+EnvironmentFile=-/etc/trunkguard.env
+
+[Install]
+WantedBy=multi-user.target

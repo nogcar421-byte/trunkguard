@@ -1,0 +1,17 @@
+# The live server: runs your app from the release checkout, deploys new release commits, rolls back on failure.
+# trunkguard itself restarts the app on crashes; systemd only keeps trunkguard alive.
+[Unit]
+Description=trunkguard serve (runs myapp, safe deploys + rollback)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/srv/myapp
+ExecStart=/usr/bin/npx --yes trunkguard serve
+Restart=always
+RestartSec=10
+KillMode=mixed
+TimeoutStopSec=30
+EnvironmentFile=-/etc/trunkguard.env
+
+[Install]
+WantedBy=multi-user.target

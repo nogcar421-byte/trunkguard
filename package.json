@@ -1,0 +1,43 @@
+{
+  "name": "trunkguard",
+  "version": "0.1.0",
+  "description": "Release gate for projects where AI coding agents push to main: only commits that pass your tests reach the live server, bad deploys roll back on their own.",
+  "homepage": "https://github.com/nogcar421-byte/trunkguard#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nogcar421-byte/trunkguard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nogcar421-byte/trunkguard/issues"
+  },
+  "author": "nogcar421-byte",
+  "bin": {
+    "trunkguard": "bin/trunkguard.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "deploy",
+    "rollback",
+    "release",
+    "ci",
+    "self-hosted",
+    "supervisor",
+    "git"
+  ],
+  "license": "MIT"
+}
