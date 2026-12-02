@@ -1,6 +1,6 @@
 {
   "name": "trunkguard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Release gate for projects where AI coding agents push to main: only commits that pass your tests reach the live server, bad deploys roll back on their own.",
   "homepage": "https://github.com/nogcar421-byte/trunkguard#readme",
   "repository": {

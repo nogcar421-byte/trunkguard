@@ -2,6 +2,12 @@
 
 **Let AI agents push straight to `main`. Only tested commits reach your server — and a bad deploy rolls itself back.**
 
+[![npm](https://img.shields.io/npm/v/trunkguard)](https://www.npmjs.com/package/trunkguard) ![zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen) ![node](https://img.shields.io/node/v/trunkguard)
+
+![trunkguard demo: the robot stops a commit that breaks the tests; serve rolls back a commit that crashes on start](docs/demo.svg)
+
+<sub>Replay of a real run (`scripts/demo-svg.js`): one red commit never leaves `main`, one green-but-broken commit is rolled back in about a second.</sub>
+
 Coding agents (Claude Code, Codex, Cursor, Aider…) commit fast and often. Pull-request review doesn't keep up,
 and "just push to main" means the first broken commit takes your app down. trunkguard sits between `main` and
 the running app:
