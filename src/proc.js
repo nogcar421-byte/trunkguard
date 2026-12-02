@@ -36,9 +36,12 @@ const exited = (child) => child.exitCode !== null || child.signalCode !== null;
 async function stopTree(child, timeoutMs = 15000) {
   if (!child || exited(child)) return;
   const done = new Promise((r) => child.once('exit', r));
-  if (WIN) spawnSync('taskkill', ['/PID', String(child.pid), '/T'], { windowsHide: true });
+  // Windows: console apps (node, python…) refuse a plain taskkill at once ("can only be terminated forcefully");
+  // waiting out the timeout then would only add downtime to every deploy
+  let refused = false;
+  if (WIN) refused = spawnSync('taskkill', ['/PID', String(child.pid), '/T'], { windowsHide: true }).status !== 0;
   else { try { process.kill(-child.pid, 'SIGTERM'); } catch { /* already gone */ } }
-  const graceful = await Promise.race([done.then(() => true), sleep(timeoutMs).then(() => false)]);
+  const graceful = refused ? false : await Promise.race([done.then(() => true), sleep(timeoutMs).then(() => false)]);
   if (graceful || exited(child)) return;
   if (WIN) spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true });
   else { try { process.kill(-child.pid, 'SIGKILL'); } catch { /* already gone */ } }
